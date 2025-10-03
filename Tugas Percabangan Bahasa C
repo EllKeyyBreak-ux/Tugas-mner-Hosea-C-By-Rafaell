@@ -1,0 +1,59 @@
+#include <stdio.h>
+
+int main() {
+    int pilihan;
+    float nilai1, nilai2, hasil;
+    
+    printf("=== PROGRAM KALKULATOR SEDERHANA ===\n");
+    printf("1. Penjumlahan\n");
+    printf("2. Pengurangan\n");
+    printf("3. Perkalian\n");
+    printf("4. Pembagian\n");
+    printf("Pilih operasi (1-4): ");
+    scanf("%d", &pilihan);
+    
+    printf("Masukkan nilai pertama: ");
+    scanf("%f", &nilai1);
+    printf("Masukkan nilai kedua: ");
+    scanf("%f", &nilai2);
+    
+    // PERCABANGAN MENGGUNAKAN SWITCH-CASE
+    switch(pilihan) {
+        case 1:
+            hasil = nilai1 + nilai2;
+            printf("Hasil penjumlahan: %.2f\n", hasil);
+            break;
+        case 2:
+            hasil = nilai1 - nilai2;
+            printf("Hasil pengurangan: %.2f\n", hasil);
+            break;
+        case 3:
+            hasil = nilai1 * nilai2;
+            printf("Hasil perkalian: %.2f\n", hasil);
+            break;
+        case 4:
+            // PERCABANGAN IF UNTUK VALIDASI PEMBAGI
+            if(nilai2 != 0) {
+                hasil = nilai1 / nilai2;
+                printf("Hasil pembagian: %.2f\n", hasil);
+            } else {
+                printf("Error: Pembagi tidak boleh nol!\n");
+            }
+            break;
+        default:
+            printf("Pilihan tidak valid!\n");
+    }
+    
+    // PERCABANGAN IF-ELSE UNTUK MENENTUKAN KATEGORI HASIL
+    if(hasil > 100) {
+        printf("Kategori: Sangat Besar\n");
+    } else if(hasil >= 50) {
+        printf("Kategori: Besar\n");
+    } else if(hasil >= 0) {
+        printf("Kategori: Kecil\n");
+    } else {
+        printf("Kategori: Negatif\n");
+    }
+    
+    return 0;
+}
